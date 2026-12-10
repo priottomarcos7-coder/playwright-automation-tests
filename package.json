@@ -1,0 +1,32 @@
+
+{
+  "name": "playwright-automation-tests",
+  "version": "1.0.0",
+  "description": "Projeto de automação de testes E2E utilizando Playwright, JavaScript e GitHub Actions",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report"
+  },
+  "keywords": [
+    "playwright",
+    "automation",
+    "qa",
+    "e2e",
+    "testing",
+    "github-actions"
+  ],
+  "author": "Marcos Priotto",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11"
+  }
+}
