@@ -8,6 +8,15 @@ class ProductsPage {
         this.searchedProductsTitle = page.getByText('Searched Products', {
             exact: true
         });
+
+        // Elementos do Carrinho
+        this.addToCartButtons = page.locator('.product-overlay .add-to-cart');
+        this.viewCartLink = page.getByRole('link', { name: 'View Cart' });
+        this.continueShoppingButton = page.getByRole('button', {
+            name: 'Continue Shopping'
+        });
+
+        this.productCards = page.locator('.product-image-wrapper');
     }
 
     async acessarPaginaProdutos() {
@@ -25,6 +34,21 @@ class ProductsPage {
     async validarResultadoPesquisa() {
         await this.searchedProductsTitle.waitFor({ state: 'visible' });
     }
-}
+
+    async adicionarProdutoAoCarrinho(indice = 0) {
+        const produto = this.productCards.nth(indice);
+
+        await produto.hover();
+        await this.addToCartButtons.nth(indice).click();
+    }
+
+    async continuarComprando() {
+        await this.continueShoppingButton.click();
+    }
+
+    async acessarCarrinhoPeloModal() {
+        await this.viewCartLink.click();
+    }
+};
 
 export default ProductsPage;
