@@ -6,9 +6,9 @@ on:
   pull_request:
     branches: [ main, master ]
 
-# Uma nova execução substitui uma execução antiga da mesma branch.
+# Grupo versionado para não ficar bloqueado por uma execução antiga travada.
 concurrency:
-  group: playwright-${{ github.workflow }}-${{ github.ref }}
+  group: playwright-v2-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
