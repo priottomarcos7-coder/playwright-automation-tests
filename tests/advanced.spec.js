@@ -24,7 +24,11 @@ test.describe('Advanced - Fluxos complementares da loja', () => {
             waitUntil: 'domcontentloaded'
         });
 
-        await page.locator('a[href="/category_products/1"]').click();
+        // A categoria Women é um accordion; expandi-la antes de selecionar Dress.
+        await page.locator('#accordian a[href="#Women"]').click();
+        const categoriaDress = page.locator('#Women a[href="/category_products/1"]');
+        await expect(categoriaDress).toBeVisible();
+        await categoriaDress.click();
 
         await expect(page).toHaveURL(/category_products\/1/);
         await expect(page.locator('.features_items h2').first()).toContainText('Women');
@@ -129,7 +133,6 @@ test.describe('Advanced - Fluxos complementares da loja', () => {
         const checkoutPage = new CheckoutPage(page);
         const email = `qa.checkout.${Date.now()}@email.com`;
 
-        // Criar uma conta exclusiva para este cenário
         await loginPage.acessarPaginaLogin();
         await loginPage.iniciarCadastro('Usuario QA Checkout', email);
 
@@ -146,7 +149,6 @@ test.describe('Advanced - Fluxos complementares da loja', () => {
         await loginPage.continuarAposCadastro();
         await loginPage.validarLoginRealizado();
 
-        // Adicionar produto e iniciar o checkout
         await productsPage.acessarPaginaProdutos();
         await productsPage.adicionarProdutoAoCarrinho(0);
         await productsPage.acessarCarrinhoPeloModal();
@@ -154,18 +156,15 @@ test.describe('Advanced - Fluxos complementares da loja', () => {
         await cartPage.validarPaginaCarrinho();
         await cartPage.prosseguirParaCheckout();
 
-        // Validar endereços e revisar o pedido
         await checkoutPage.validarPaginaCheckout();
         await checkoutPage.validarEndereco('Rua Teste, 123');
         await checkoutPage.preencherComentarioEProsseguir(
             'Pedido realizado durante teste automatizado Playwright.'
         );
 
-        // Finalizar pagamento e validar confirmação
         await checkoutPage.preencherPagamento();
         await checkoutPage.validarPedidoConfirmado();
 
-        // Remover a conta de teste criada neste cenário
         await loginPage.deleteAccountLink.click();
         await expect(
             page.getByText('Account Deleted!', { exact: true })
