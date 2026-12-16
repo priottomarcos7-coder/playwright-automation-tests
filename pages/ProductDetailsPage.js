@@ -5,6 +5,7 @@ class ProductDetailsPage {
         this.page = page;
         this.productInformation = page.locator('.product-information');
         this.productName = page.locator('.product-information h2');
+        this.category = page.getByText('Category:', { exact: false });
         this.productPrice = page.locator('.product-information span span');
         this.availability = page.getByText('Availability:', { exact: false });
         this.condition = page.getByText('Condition:', { exact: false });
@@ -20,6 +21,7 @@ class ProductDetailsPage {
     async validarDetalhesProduto() {
         await expect(this.productInformation).toBeVisible();
         await expect(this.productName).toBeVisible();
+        await expect(this.category).toBeVisible();
         await expect(this.productPrice).toBeVisible();
         await expect(this.availability).toBeVisible();
         await expect(this.condition).toBeVisible();
