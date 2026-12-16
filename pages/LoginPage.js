@@ -6,7 +6,7 @@ class LoginPage {
 
         this.loginLink = page.locator('a[href="/login"]');
 
-        this.LoginTitle = page.getByText('Login to your account', {
+        this.loginTitle = page.getByText('Login to your account', {
             exact: true
         });
 
@@ -38,11 +38,11 @@ class LoginPage {
     }
 
     async acessarPaginaLogin() {
-        await this.page.goto(this.loginUrl);
+        await this.page.goto(this.loginUrl, { waitUntil: 'domcontentloaded' });
     }
 
     async validarPaginaLogin() {
-        await this.LoginTitle.waitFor({ state: 'visible' });
+        await this.loginTitle.waitFor({ state: 'visible' });
         await this.signupTitle.waitFor({ state: 'visible' });
     }
 
