@@ -3,8 +3,6 @@ import { expect } from '@playwright/test';
 class CartPage {
     constructor(page) {
         this.page = page;
-
-        // Elementos da página do carrinho
         this.cartUrl = 'https://www.automationexercise.com/view_cart';
         this.cartTable = page.locator('#cart_info_table');
         this.cartRows = page.locator('#cart_info_table tbody tr');
@@ -17,7 +15,7 @@ class CartPage {
     }
 
     async acessarPaginaCarrinho() {
-        await this.page.goto(this.cartUrl);
+        await this.page.goto(this.cartUrl, { waitUntil: 'domcontentloaded' });
     }
 
     async validarPaginaCarrinho() {
@@ -25,17 +23,17 @@ class CartPage {
     }
 
     async validarQuantidadeDeProdutos(quantidade) {
-        await expect(this.cartRows).toHaveCount(quantidade);
+        await expect(this.productNames).toHaveCount(quantidade);
     }
 
     async validarProdutoNoCarrinho(nomeProduto) {
-        await expect(
-            this.productNames.filter({ hasText: nomeProduto})
-        ).toBeVisible();
+        await expect(this.productNames.filter({ hasText: nomeProduto })).toBeVisible();
     }
 
-    async removerProdutoDoCarrinho(indice = 0) {
-        await this.deleteButtons.nth(indice).click();
+    async validarCarrinhoVazio() {
+        // O site mantém a mensagem "Cart is empty!" no DOM, mas oculta em
+        // determinadas situações. A ausência de produtos é a validação estável.
+        await expect(this.productNames).toHaveCount(0);
     }
 
     async validarQuantidadeSelecionada(quantidade) {
@@ -47,11 +45,15 @@ class CartPage {
         const quantidade = await this.productQuantities.first().textContent();
         const total = await this.productTotals.first().textContent();
 
-        const precoNumerico = Number(preco.replace(/[^\d.]/g, ''))
+        const precoNumerico = Number(preco.replace(/[^\d.]/g, ''));
         const quantidadeNumerica = Number(quantidade);
         const totalNumerico = Number(total.replace(/[^\d.]/g, ''));
 
         expect(totalNumerico).toBe(precoNumerico * quantidadeNumerica);
+    }
+
+    async removerProdutoDoCarrinho(indice = 0) {
+        await this.deleteButtons.nth(indice).click();
     }
 }
 
