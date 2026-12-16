@@ -91,8 +91,8 @@ test.describe('Products - Testes da página de produtos', () => {
         // Remove o produto
         await cartPage.removerProdutoDoCarrinho(0);
 
-        // Valida que o carrinho ficou vazio
-        await expect(page.getByText('Cart is empty!', { exact: false })).toBeVisible();
+        // Valida que nenhum produto permanece no carrinho
+        await cartPage.validarCarrinhoVazio();
     });
 
     test('TC013 - Deve validar a quantidade selecionada de um produto no carrinho', async ({ page }) => {
