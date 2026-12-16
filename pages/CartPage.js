@@ -12,6 +12,11 @@ class CartPage {
         this.productQuantities = page.locator('.cart_quantity button');
         this.productTotals = page.locator('.cart_total_price');
         this.deleteButtons = page.locator('.cart_quantity_delete');
+        this.proceedToCheckoutButton = page.getByText('Proceed To Checkout', { exact: true });
+        this.subscriptionTitle = page.getByText('Subscription', { exact: true });
+        this.subscriptionEmail = page.locator('#susbscribe_email');
+        this.subscriptionButton = page.locator('#subscribe');
+        this.subscriptionSuccess = page.locator('#success-subscribe');
     }
 
     async acessarPaginaCarrinho() {
@@ -50,6 +55,16 @@ class CartPage {
         const totalNumerico = Number(total.replace(/[^\d.]/g, ''));
 
         expect(totalNumerico).toBe(precoNumerico * quantidadeNumerica);
+    }
+
+    async prosseguirParaCheckout() {
+        await this.proceedToCheckoutButton.click();
+    }
+
+    async assinarNewsletter(email) {
+        await this.subscriptionTitle.scrollIntoViewIfNeeded();
+        await this.subscriptionEmail.fill(email);
+        await this.subscriptionButton.click();
     }
 
     async removerProdutoDoCarrinho(indice = 0) {
