@@ -122,6 +122,4 @@ test.describe('Advanced - Fluxos complementares da loja', () => {
             page.getByRole('link', { name: 'Register / Login' })
         ).toBeVisible();
     });
-
-;
 });
