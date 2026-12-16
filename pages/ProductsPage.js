@@ -25,7 +25,7 @@ class ProductsPage {
     }
 
     async validarPaginaProdutos() {
-        await this.pageTitle.waitFor({ state: 'visible' });
+        await expect(this.pageTitle).toBeVisible({ timeout: 30000 });
     }
 
     async acessarDetalhesProduto(indice = 0) {
