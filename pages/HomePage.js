@@ -34,7 +34,7 @@ class HomePage {
         const produto = this.recommendedCards.nth(indice);
         await produto.scrollIntoViewIfNeeded();
         await produto.hover();
-        await produto.locator('.add-to-cart').click();
+        await produto.locator('.product-overlay .add-to-cart').click();
     }
 
     async voltarAoTopo() {
