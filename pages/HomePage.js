@@ -31,10 +31,17 @@ class HomePage {
     }
 
     async adicionarProdutoRecomendadoAoCarrinho(indice = 0) {
+        await this.recommendedItems.scrollIntoViewIfNeeded();
+        await this.recommendedItems.waitFor({ state: 'visible' });
+
         const produto = this.recommendedCards.nth(indice);
-        await produto.scrollIntoViewIfNeeded();
-        await produto.hover();
-        await produto.locator('.product-overlay .add-to-cart').click();
+        await expect(produto).toBeVisible();
+
+        // Nos cards de recomendação, o botão da área productinfo permanece visível
+        // sem depender do overlay acionado por hover.
+        const botaoAdicionar = produto.locator('.productinfo a.add-to-cart');
+        await expect(botaoAdicionar).toBeVisible();
+        await botaoAdicionar.click();
     }
 
     async voltarAoTopo() {
