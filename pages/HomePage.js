@@ -1,3 +1,5 @@
+import { expect } from '@playwright/test';
+
 class HomePage {
     constructor(page) {
         this.page = page;
@@ -37,9 +39,8 @@ class HomePage {
         const produto = this.recommendedCards.nth(indice);
         await expect(produto).toBeVisible();
 
-        // Nos cards de recomendação, o botão da área productinfo permanece visível
-        // sem depender do overlay acionado por hover.
-        const botaoAdicionar = produto.locator('.productinfo a.add-to-cart');
+        // O botão é identificado pela classe, sem presumir que a tag seja um link.
+        const botaoAdicionar = produto.locator('.productinfo .add-to-cart');
         await expect(botaoAdicionar).toBeVisible();
         await botaoAdicionar.click();
     }
