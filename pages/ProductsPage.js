@@ -1,3 +1,5 @@
+import { expect } from '@playwright/test';
+
 class ProductsPage {
     constructor(page) {
         this.page = page;
@@ -8,19 +10,17 @@ class ProductsPage {
         this.searchedProductsTitle = page.getByText('Searched Products', {
             exact: true
         });
-
-        // Elementos do Carrinho
         this.addToCartButtons = page.locator('.product-overlay .add-to-cart');
         this.viewCartLink = page.getByRole('link', { name: 'View Cart' });
         this.continueShoppingButton = page.getByRole('button', {
             name: 'Continue Shopping'
         });
-
+        this.addedMessage = page.getByText('Added!', { exact: true });
         this.productCards = page.locator('.product-image-wrapper');
     }
 
     async acessarPaginaProdutos() {
-        await this.page.goto(this.productsUrl);
+        await this.page.goto(this.productsUrl, { waitUntil: 'domcontentloaded' });
     }
 
     async validarPaginaProdutos() {
@@ -31,20 +31,21 @@ class ProductsPage {
         await this.searchInput.fill(nomeProduto);
         await this.searchButton.click();
     }
+
     async validarResultadoPesquisa() {
         await this.searchedProductsTitle.waitFor({ state: 'visible' });
     }
 
     async adicionarProdutoAoCarrinho(indice = 0) {
         const produto = this.productCards.nth(indice);
-
         await produto.hover();
         await this.addToCartButtons.nth(indice).click();
+        await expect(this.addedMessage).toBeVisible();
+        await expect(this.viewCartLink).toBeVisible();
     }
 
     async obterDetalhesProduto(indice = 0) {
         const produto = this.productCards.nth(indice);
-
         const nome = await produto.locator('.productinfo p').textContent();
         const preco = await produto.locator('.productinfo h2').textContent();
 
@@ -55,12 +56,14 @@ class ProductsPage {
     }
 
     async continuarComprando() {
+        await expect(this.continueShoppingButton).toBeVisible();
         await this.continueShoppingButton.click();
     }
 
     async acessarCarrinhoPeloModal() {
+        await expect(this.viewCartLink).toBeVisible();
         await this.viewCartLink.click();
     }
-};
+}
 
 export default ProductsPage;
