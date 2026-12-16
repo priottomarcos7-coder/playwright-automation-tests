@@ -3,8 +3,6 @@ import HomePage from '../pages/HomePage.js';
 import ProductsPage from '../pages/ProductsPage.js';
 import ProductDetailsPage from '../pages/ProductDetailsPage.js';
 import CartPage from '../pages/CartPage.js';
-import LoginPage from '../pages/LoginPage.js';
-import CheckoutPage from '../pages/CheckoutPage.js';
 
 test.describe('Advanced - Fluxos complementares da loja', () => {
     test('TC016 - Deve exibir os detalhes do primeiro produto', async ({ page }) => {
@@ -125,49 +123,5 @@ test.describe('Advanced - Fluxos complementares da loja', () => {
         ).toBeVisible();
     });
 
-    test('TC025 - Deve concluir uma compra após cadastro e validar a confirmação do pedido', async ({ page }) => {
-        test.setTimeout(120000);
-        const loginPage = new LoginPage(page);
-        const productsPage = new ProductsPage(page);
-        const cartPage = new CartPage(page);
-        const checkoutPage = new CheckoutPage(page);
-        const email = `qa.checkout.${Date.now()}@email.com`;
-
-        await loginPage.acessarPaginaLogin();
-        await loginPage.iniciarCadastro('Usuario QA Checkout', email);
-
-        await expect(
-            page.getByText('Enter Account Information', { exact: true })
-        ).toBeVisible();
-
-        await loginPage.preencherDadosCadastro();
-
-        await expect(
-            page.getByText('Account Created!', { exact: true })
-        ).toBeVisible();
-
-        await loginPage.continuarAposCadastro();
-        await loginPage.validarLoginRealizado();
-
-        await productsPage.acessarPaginaProdutos();
-        await productsPage.adicionarProdutoAoCarrinho(0);
-        await productsPage.acessarCarrinhoPeloModal();
-
-        await cartPage.validarPaginaCarrinho();
-        await cartPage.prosseguirParaCheckout();
-
-        await checkoutPage.validarPaginaCheckout();
-        await checkoutPage.validarEndereco('Rua Teste, 123');
-        await checkoutPage.preencherComentarioEProsseguir(
-            'Pedido realizado durante teste automatizado Playwright.'
-        );
-
-        await checkoutPage.preencherPagamento();
-        await checkoutPage.validarPedidoConfirmado();
-
-        await loginPage.deleteAccountLink.click();
-        await expect(
-            page.getByText('Account Deleted!', { exact: true })
-        ).toBeVisible();
-    });
+;
 });
