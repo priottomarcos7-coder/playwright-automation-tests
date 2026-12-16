@@ -24,8 +24,8 @@ test.describe('Advanced - Fluxos complementares da loja', () => {
             waitUntil: 'domcontentloaded'
         });
 
-        // A categoria Women é um accordion; expandi-la antes de selecionar Dress.
-        await page.locator('#accordian a[href="#Women"]').click();
+        // Expande o accordion Women antes de clicar na subcategoria Dress.
+        await page.locator('a[href="#Women"]').click();
         const categoriaDress = page.locator('#Women a[href="/category_products/1"]');
         await expect(categoriaDress).toBeVisible();
         await categoriaDress.click();
