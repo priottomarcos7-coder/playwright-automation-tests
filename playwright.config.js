@@ -3,10 +3,9 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
-  // Cada teste usa um contexto isolado; três workers reduzem o tempo do CI
-  // sem executar todos os cenários simultaneamente dentro do mesmo arquivo.
+  // Mantém a execução local flexível e reduz a concorrência no site de demonstração no CI.
   fullyParallel: false,
-  workers: process.env.CI ? 3 : undefined,
+  workers: process.env.CI ? 2 : undefined,
   timeout: 30_000,
   globalTimeout: process.env.CI ? 35 * 60 * 1000 : 0,
   expect: {
