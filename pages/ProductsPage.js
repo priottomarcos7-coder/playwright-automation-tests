@@ -17,6 +17,7 @@ class ProductsPage {
         });
         this.addedMessage = page.getByText('Added!', { exact: true });
         this.productCards = page.locator('.product-image-wrapper');
+        this.viewProductLinks = page.getByRole('link', { name: 'View Product' });
     }
 
     async acessarPaginaProdutos() {
@@ -24,7 +25,11 @@ class ProductsPage {
     }
 
     async validarPaginaProdutos() {
-        await this.pageTitle.waitFor({ state: 'visible' });
+        await expect(this.pageTitle).toBeVisible({ timeout: 30000 });
+    }
+
+    async acessarDetalhesProduto(indice = 0) {
+        await this.viewProductLinks.nth(indice).click();
     }
 
     async pesquisarProduto(nomeProduto) {

@@ -3,19 +3,23 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
-  // O site de demonstração é compartilhado; execução sequencial evita
-  // interferência entre cenários que usam carrinho e cadastro.
+  // O site público limita acessos simultâneos; manter a suíte sequencial no CI.
   fullyParallel: false,
-  workers: 1,
+  workers: process.env.CI ? 1 : undefined,
+  timeout: 30_000,
+  globalTimeout: process.env.CI ? 35 * 60 * 1000 : 0,
+  expect: {
+    timeout: 10_000,
+  },
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
-  reporter: 'html',
+  retries: process.env.CI ? 1 : 0,
+  reporter: [['list'], ['html']],
   use: {
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
-    actionTimeout: 15000,
-    navigationTimeout: 45000,
+    actionTimeout: 15_000,
+    navigationTimeout: 30_000,
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
