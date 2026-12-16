@@ -1,5 +1,7 @@
 # Playwright Automation Tests
 
+🌐 **[Read this README in English](README-en.md)**
+
 Projeto de automação de testes End-to-End (E2E) desenvolvido com **Playwright e JavaScript**, utilizando o padrão **Page Object Model (POM)** e integração contínua com **GitHub Actions**.
 
 O objetivo é praticar e demonstrar automação de testes web, validação de regras de negócio, organização de código, cobertura de cenários positivos e negativos e execução em diferentes navegadores.
