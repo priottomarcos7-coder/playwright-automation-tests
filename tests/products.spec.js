@@ -73,4 +73,81 @@ test.describe('Products - Testes da página de produtos', () => {
 
     });
 
+    test('TC012 - Deve remover um produto do carrinho com sucesso', async ({ page }) => {
+        const productsPage = new ProductsPage(page);
+        const cartPage = new CartPage(page);
+
+        await productsPage.acessarPaginaProdutos();
+        await productsPage.validarPaginaProdutos();
+
+        // Adiciona um produto ao carrinho
+        await productsPage.adicionarProdutoAoCarrinho(0);
+        await productsPage.acessarCarrinhoPeloModal();
+
+        // Valida que o produto foi adicionado
+        await cartPage.validarPaginaCarrinho();
+        await cartPage.validarQuantidadeDeProdutos(1);
+
+        // Remove o produto
+        await cartPage.removerProdutoDoCarrinho(0);
+
+        // Valida que o carrinho ficou vazio
+        await expect(page.getByText('Cart is empty!', { exact: false })).toBeVisible();
+    });
+
+    test('TC013 - Deve validar a quantidade selecionada de um produto no carrinho', async ({ page }) => {
+        const productsPage = new ProductsPage(page);
+        const cartPage = new CartPage(page);
+
+        await productsPage.acessarPaginaProdutos();
+        await productsPage.validarPaginaProdutos();
+
+        // Adiciona o primeiro produto ao carrinho
+        await productsPage.adicionarProdutoAoCarrinho(0);
+        await productsPage.acessarCarrinhoPeloModal();
+
+        // Valida a quantidade inicial
+        await cartPage.validarPaginaCarrinho();
+        await cartPage.validarQuantidadeDeProdutos(1);
+        await cartPage.validarQuantidadeSelecionada(1);
+    });
+
+    test('TC014 - Deve validar o preço total do produto no carrinho', async ({ page }) => {
+        const productsPage = new ProductsPage(page);
+        const cartPage = new CartPage(page);
+
+        await productsPage.acessarPaginaProdutos();
+        await productsPage.validarPaginaProdutos();
+
+        // Adicionar um produto ao carrinho
+        await productsPage.adicionarProdutoAoCarrinho(0);
+        await productsPage.acessarCarrinhoPeloModal();
+
+        // Valida os dados do carrinho
+        await cartPage.validarPaginaCarrinho();
+        await cartPage.validarQuantidadeDeProdutos(1);
+        await cartPage.validarPrecoTotal();
+    });
+
+    test('TC015 - Deve validar nome e preço do produto no carrinho', async ({ page }) => {
+        const productsPage = new ProductsPage(page);
+        const cartPage = new CartPage(page);
+
+        await productsPage.acessarPaginaProdutos();
+        await productsPage.validarPaginaProdutos();
+
+        // Captura os detalhes do primeiro produto
+        const produtoEsperado = await productsPage.obterDetalhesProduto(0);
+
+        // Adiciona o produto ao carrinho
+        await productsPage.adicionarProdutoAoCarrinho(0);
+        await productsPage.acessarCarrinhoPeloModal();
+
+        // Valida os dados do carrinho
+        await cartPage.validarPaginaCarrinho();
+        await cartPage.validarProdutoNoCarrinho(produtoEsperado.nome);
+
+        await expect(cartPage.productPrices.first()).toHaveText(produtoEsperado.preco);
+    });
+
 });

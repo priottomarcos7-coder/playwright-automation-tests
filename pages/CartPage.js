@@ -30,8 +30,28 @@ class CartPage {
 
     async validarProdutoNoCarrinho(nomeProduto) {
         await expect(
-            this.productNames.filter({ hastext: nomeProduto})
+            this.productNames.filter({ hasText: nomeProduto})
         ).toBeVisible();
+    }
+
+    async removerProdutoDoCarrinho(indice = 0) {
+        await this.deleteButtons.nth(indice).click();
+    }
+
+    async validarQuantidadeSelecionada(quantidade) {
+        await expect(this.productQuantities).toHaveText(String(quantidade));
+    }
+
+    async validarPrecoTotal() {
+        const preco = await this.productPrices.first().textContent();
+        const quantidade = await this.productQuantities.first().textContent();
+        const total = await this.productTotals.first().textContent();
+
+        const precoNumerico = Number(preco.replace(/[^\d.]/g, ''))
+        const quantidadeNumerica = Number(quantidade);
+        const totalNumerico = Number(total.replace(/[^\d.]/g, ''));
+
+        expect(totalNumerico).toBe(precoNumerico * quantidadeNumerica);
     }
 }
 

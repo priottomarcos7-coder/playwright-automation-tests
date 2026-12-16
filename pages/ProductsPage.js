@@ -42,6 +42,18 @@ class ProductsPage {
         await this.addToCartButtons.nth(indice).click();
     }
 
+    async obterDetalhesProduto(indice = 0) {
+        const produto = this.productCards.nth(indice);
+
+        const nome = await produto.locator('.productinfo p').textContent();
+        const preco = await produto.locator('.productinfo h2').textContent();
+
+        return {
+            nome: nome.trim(),
+            preco: preco.trim()
+        };
+    }
+
     async continuarComprando() {
         await this.continueShoppingButton.click();
     }
