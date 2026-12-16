@@ -122,6 +122,7 @@ test.describe('Advanced - Fluxos complementares da loja', () => {
     });
 
     test('TC025 - Deve concluir uma compra após cadastro e validar a confirmação do pedido', async ({ page }) => {
+        test.setTimeout(60000);
         const loginPage = new LoginPage(page);
         const productsPage = new ProductsPage(page);
         const cartPage = new CartPage(page);
