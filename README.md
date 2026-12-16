@@ -22,7 +22,7 @@ Aplicação pública de demonstração utilizada para praticar testes funcionais
 
 ## Cenários automatizados
 
-O projeto possui **25 cenários de teste**, organizados por funcionalidade.
+O projeto possui **24 cenários de teste**, organizados por funcionalidade.
 
 | ID | Cenário |
 |---|---|
@@ -50,7 +50,6 @@ O projeto possui **25 cenários de teste**, organizados por funcionalidade.
 | TC022 | Adição de produto recomendado ao carrinho |
 | TC023 | Retorno ao topo pelo botão de rolagem |
 | TC024 | Solicitação de autenticação no checkout como visitante |
-| TC025 | Cadastro, checkout, pagamento e confirmação do pedido |
 
 ## Estrutura do projeto
 
