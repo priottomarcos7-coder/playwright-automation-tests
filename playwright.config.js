@@ -3,9 +3,9 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
-  // Mantém a execução local flexível e reduz a concorrência no site de demonstração no CI.
+  // O site público limita acessos simultâneos; manter a suíte sequencial no CI.
   fullyParallel: false,
-  workers: process.env.CI ? 2 : undefined,
+  workers: process.env.CI ? 1 : undefined,
   timeout: 30_000,
   globalTimeout: process.env.CI ? 35 * 60 * 1000 : 0,
   expect: {
